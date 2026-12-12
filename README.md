@@ -13,6 +13,7 @@ A layered photo editor that runs entirely in the browser. It is published as a C
 - AI upscale (Real-ESRGAN "general" model), when saving or to enlarge a small photo
 - Save as PNG, JPEG or WebP at 25% to 400%, a zip of web sizes with a `srcset` snippet, or an animated GIF
 - Recent photos kept in the browser (IndexedDB), and suggestions from Claude when opened inside Claude
+- English and Brazilian Portuguese, switched from the top bar and remembered per device
 
 Photos stay on the device. Face, person and upscale models run in the page.
 
@@ -39,6 +40,10 @@ npx serve .
 The page loads `@vladmandic/face-api` from jsDelivr the first time a face, people or AI upscale feature is used, so those features need a network connection once.
 
 Outside Claude, two things change: **Ask for edits** falls back to built-in suggestions, and saving shows the result on screen or uses a normal browser download.
+
+## Languages
+
+The page is written in English. A dictionary inside `index.html` (`PTD`) maps each English string, or message template with `{0}`-style placeholders, to Brazilian Portuguese. A `MutationObserver` swaps text as it reaches the screen, so editing code does not need to know which language is showing. Help has a full Portuguese copy in the markup. To change a translation, edit its entry in `PTD`; a string with no entry stays in English.
 
 ## Notes
 
