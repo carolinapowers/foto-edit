@@ -5,6 +5,7 @@ A layered photo editor that runs entirely in the browser. It is published as a C
 ## What it does
 
 - Layers: image, paint, text and adjustment layers with blend modes and opacity
+- Emoji stickers that can be moved and resized
 - Light and color: exposure, contrast, white balance, color mixer, filters, auto enhance
 - Areas: limit adjustments to people, background, sky, skin or anything you tap
 - Retouching: heal, smooth skin, face reshaping, slim body, fix teeth, liquify
