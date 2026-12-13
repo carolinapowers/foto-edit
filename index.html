@@ -224,7 +224,7 @@ input[type=color]{width:100%;height:28px;padding:0;border:1px solid var(--line);
       <div data-for="sticker" class="tstack">
         <div class="chips" id="stkCats" role="group" aria-label="Kind of sticker"></div>
         <div class="stkgrid" id="stkGrid" role="group" aria-label="Stickers" data-notr></div>
-        <div class="row"><label for="stkOwn">Your own</label><input type="text" id="stkOwn" maxlength="8" autocomplete="off" placeholder="Type or paste an emoji" style="grid-column:2 / 4"></div>
+        <div class="row"><label for="stkOwn">Your own</label><input type="text" id="stkOwn" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Type or paste an emoji" style="grid-column:2 / 4"></div>
         <div class="row"><label for="stkSize">Size</label><input type="range" id="stkSize" min="20" max="900" value="200" disabled><output class="mono" id="stkSizeOut">200</output></div>
         <div class="btns"><button type="button" id="stkDel" disabled>Delete sticker</button></div>
       </div>
@@ -1698,7 +1698,11 @@ function buildStickers() {
   const cats = $("#stkCats"), grid = $("#stkGrid");
   const fill = () => { grid.textContent = ""; for (const e of graphemes(STICKERS[stkCat][1])) grid.append(el("button", { type: "button", text: e, "aria-label": e, onclick: () => addSticker(e) })); cats.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === stkCat)); };
   STICKERS.forEach((c, i) => cats.append(el("button", { type: "button", text: c[0], onclick: () => { stkCat = i; fill(); } }))); fill();
-  $("#stkOwn").addEventListener("change", e => { const v = e.target.value.trim(); if (v) addSticker(graphemes(v).slice(0, 3).join("")); e.target.value = ""; });
+  // Your own: the sticker is added as soon as an emoji lands in the box (phone emoji keyboards never press Enter), and the keyboard closes so the photo shows.
+  const own = $("#stkOwn"); let ownT = 0;
+  const useOwn = () => { clearTimeout(ownT); const v = own.value.trim(); own.value = ""; if (!v) return; own.blur(); addSticker(graphemes(v).slice(0, 3).join("")); };
+  own.addEventListener("input", () => { clearTimeout(ownT); if (own.value.trim()) ownT = setTimeout(useOwn, /[\p{L}\p{N}]/u.test(own.value) ? 1200 : 350); });   // letters wait longer, in case a word is being typed
+  own.addEventListener("change", useOwn); own.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); useOwn(); } });
   $("#stkSize").addEventListener("input", e => { $("#stkSizeOut").textContent = e.target.value; setText({ size: +e.target.value }); }); $("#stkSize").addEventListener("change", () => { textEditing = false; });
 }
 let textEditing = false;
