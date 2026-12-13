@@ -27,6 +27,8 @@ Photos stay on the device. Face, person and upscale models run in the page.
 | `models/face_landmark_68.json` | Face landmark weights |
 | `models/person.json` | Person segmentation model |
 | `models/upscale.json` | Real-ESRGAN general x4v3 weights, 16-bit |
+| `manifest.webmanifest` | Web app manifest, so the site can be added to a phone home screen |
+| `icons/` | Home-screen icons and favicon |
 
 Model weights are stored as base64 inside JSON so any static host can serve them.
 
@@ -50,3 +52,7 @@ The page is written in English. A dictionary inside `index.html` (`PTD`) maps ea
 
 - Photos are edited at up to 2000 px on the longest edge (1400 px on phones).
 - The browser storage name is still `layerlight`, the app's earlier name, so photos already kept on a device remain available.
+
+## Hosting
+
+The app is static, with no build step. Import the repository into any static host (for example Vercel, with the framework preset set to **Other**) and it deploys as is. Once hosted, open the site on a phone and choose **Add to Home Screen** to install it with the FotoEdit icon.
